@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="banner small">
+  <h2>Knowledge Graph</h2>
+  <p>Explore what the AI has learned from your explanations. Select a topic from the dropdown.</p>
+</section>
+<section class="content glass">
+  <div class="topic-picker" style="display:flex;gap:10px;align-items:center;margin-bottom:12px;">
+    <label for="topicSelect" style="color:var(--muted);font-weight:600;">Topic</label>
+    <select id="topicSelect" style="min-width:220px;padding:10px;border-radius:10px;background:#0e1526;color:var(--ink);border:1px solid #253044"></select>
+    <button id="kgLoad" class="btn">Load Graph</button>
+    <button id="viewHistoryBtn" class="btn ghost">View All Topics History</button>
+  </div>
+  <div id="kgContainer" style="display:grid;grid-template-columns:1fr 420px;gap:16px;">
+    <div id="kgGraph" class="kg"></div>
+    <div id="kgSide" class="glass" style="padding:12px;max-height:55vh;overflow:auto;">
+      <h3>Details</h3>
+      <div id="kgDetails">Select a node to see details here.</div>
+    </div>
+  </div>
+
+  <div id="allHistory" class="glass" style="margin-top:16px;display:none;padding:12px;">
+    <h3>All Topics History</h3>
+    <div id="historyList"></div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/graph_topic_history.js') }}"></script>
+{% endblock %}

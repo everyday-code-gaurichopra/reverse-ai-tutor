@@ -1,0 +1,15 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="banner small">
+  <h2>Your Progress</h2>
+  <p>See how your teaching score improves over time.</p>
+</section>
+<section class="content glass">
+  <canvas id="scoreChart"></canvas>
+  <div id="sessionList" class="session-list"></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/progress.js') }}"></script>
+{% endblock %}

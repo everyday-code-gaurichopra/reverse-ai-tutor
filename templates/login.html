@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="banner small">
+  <h2>Welcome back</h2>
+  <p>Log in to continue teaching.</p>
+</section>
+<section class="content center">
+  <form method="post" class="form-card glass">
+    <label>Username or Email</label>
+    <input name="username" placeholder="yourname or you@example.com" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="••••••••" required>
+    <button class="btn primary">Log In</button>
+    <div class="form-links">
+      <a href="/signup">Create account</a>
+      <a href="/forgot-password">Forgot password?</a>
+    </div>
+  </form>
+</section>
+{% endblock %}

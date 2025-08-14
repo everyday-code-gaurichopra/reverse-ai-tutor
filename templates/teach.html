@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="banner">
+  <h2>Teach the AI</h2>
+  <p>Pick a topic, explain it, and answer the AI's evolving questions.</p>
+</section>
+
+<section class="teach-grid">
+  <div class="teach-left glass">
+    <label>Topic</label>
+    <div class="topic-row">
+      <select id="topicSelect">
+        <option>Data Structures</option>
+        <option>Operating Systems</option>
+        <option>Machine Learning</option>
+        <option>World War II</option>
+        <option>Quantum Physics</option>
+      </select>
+      <input id="customTopic" placeholder="Or enter a custom topic"/>
+      <button id="startBtn" class="btn primary">Start</button>
+    </div>
+
+    <div class="chat" id="chat">
+      <div class="msg ai">Welcome! Start by explaining your topic in a paragraph.</div>
+    </div>
+
+    <div class="composer">
+      <textarea id="input" placeholder="Explain the topic or answer the question..."></textarea>
+      <button id="sendBtn" class="btn primary">Send</button>
+    </div>
+  </div>
+
+  <div class="teach-right glass">
+    <div class="score">Score: <span id="score">0</span></div>
+    <h3>Knowledge Graph</h3>
+    <div id="graph"></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/teach.js') }}"></script>
+{% endblock %}

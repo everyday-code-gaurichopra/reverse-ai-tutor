@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="banner small">
+  <h2>Create your account</h2>
+  <p>It takes less than a minute.</p>
+</section>
+<section class="content center">
+  <form method="post" class="form-card glass">
+    <label>Username</label>
+    <input name="username" placeholder="yourname" required>
+    <label>Email</label>
+    <input type="email" name="email" placeholder="you@example.com" required>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="••••••••" required>
+    <label>Security Question</label>
+    <input name="security_question" placeholder="e.g., Your first teacher's name?" required>
+    <label>Security Answer</label>
+    <input name="security_answer" placeholder="Answer" required>
+    <button class="btn primary">Sign Up</button>
+    <div class="form-links">
+      <a href="/login">Already have an account? Log in</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
